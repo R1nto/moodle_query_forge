@@ -1,0 +1,82 @@
+{{! mod_sqlarena/templates/challenge.mustache }}
+<div class="card" id="challenge-card" data-id="{{challenge.id}}">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span>
+      {{#already_correct}}<span class="badge bg-success me-2">✅ Selesai</span>{{/already_correct}}
+      <strong>{{challenge.title}}</strong>
+    </span>
+    <span class="badge bg-primary">+{{challenge.points}} poin</span>
+  </div>
+
+  <div class="card-body">
+    {{! Deskripsi soal }}
+    <div class="alert alert-light border mb-3">
+      <h6 class="fw-bold">📝 Soal:</h6>
+      <p class="mb-0">{{{challenge.description}}}</p>
+    </div>
+
+    {{! Schema setup (struktur tabel yang tersedia) }}
+    {{#challenge.schema_setup}}
+    <div class="mb-3">
+      <h6 class="fw-bold">🗂️ Struktur Database:</h6>
+      <pre class="bg-light border rounded p-2" style="font-size:11px;max-height:150px;overflow-y:auto;">{{challenge.schema_setup}}</pre>
+    </div>
+    {{/challenge.schema_setup}}
+
+    {{! SQL Editor }}
+    <div class="mb-3">
+      <div class="d-flex justify-content-between align-items-center mb-1">
+        <h6 class="fw-bold mb-0">💻 Tulis Query SQL:</h6>
+        <small class="text-muted">Percobaan ke-{{attempt_count}}</small>
+      </div>
+      <textarea
+        id="sql-editor"
+        class="form-control font-monospace"
+        rows="7"
+        placeholder="-- Tulis query SQL Anda di sini...
+-- Contoh:
+-- SELECT * FROM mahasiswa;"
+        {{#already_correct}}readonly{{/already_correct}}
+        style="font-size:13px;resize:vertical;"
+      ></textarea>
+    </div>
+
+    {{! Tombol aksi }}
+    <div class="d-flex gap-2 flex-wrap">
+      <button
+        id="btn-run-query"
+        class="btn btn-success {{#already_correct}}disabled{{/already_correct}}"
+        data-cmid="{{cmid}}"
+        data-challengeid="{{challenge.id}}"
+      >
+        <i class="fa fa-play"></i> Jalankan Query
+      </button>
+
+      {{#hint_available}}
+      <button id="btn-show-hint" class="btn btn-outline-warning">
+        <i class="fa fa-lightbulb"></i> Tampilkan Hint
+      </button>
+      {{/hint_available}}
+
+      <button id="btn-clear-editor" class="btn btn-outline-secondary">
+        <i class="fa fa-eraser"></i> Bersihkan
+      </button>
+    </div>
+  </div>
+
+  {{! Panel hasil }}
+  <div id="result-panel" class="card-footer" style="display:none;">
+    <h6 class="fw-bold">📊 Hasil:</h6>
+    <div id="result-content"></div>
+  </div>
+</div>
+
+{{! Hint panel (tersembunyi) }}
+{{#hint_available}}
+<div id="hint-panel" class="card mt-3 border-warning" style="display:none;">
+  <div class="card-header bg-warning text-dark fw-bold">💡 Hint</div>
+  <div class="card-body">
+    <p class="mb-0">{{challenge.hint}}</p>
+  </div>
+</div>
+{{/hint_available}}

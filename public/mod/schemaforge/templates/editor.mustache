@@ -1,0 +1,211 @@
+{{!
+  Template: mod_schemaforge/editor
+  Render canvas SVG-based ER Diagram builder dengan bentuk ERD standar
+}}
+<div id="schemaforge-app" class="schemaforge-container" data-cmid="{{cmid}}">
+
+  {{! ====== TOOLBAR UTAMA ====== }}
+  <div class="schemaforge-toolbar card mb-2 p-2">
+    <div class="d-flex flex-wrap gap-1 align-items-center">
+
+      {{! -- Entitas -- }}
+      <span class="fw-bold me-1" style="font-size:12px;">Entitas:</span>
+      <button id="sf-add-entity" class="btn btn-sm btn-primary" title="Persegi panjang — Entitas kuat">
+        <svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:middle;margin-right:3px;">
+          <rect x="1" y="2" width="12" height="10" rx="1" fill="none" stroke="#fff" stroke-width="1.5"/>
+        </svg>Entitas
+      </button>
+      <button id="sf-add-weak" class="btn btn-sm btn-danger" title="Persegi panjang ganda — Entitas lemah (dependen)">
+        <svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:middle;margin-right:3px;">
+          <rect x="1" y="2" width="12" height="10" rx="1" fill="none" stroke="#fff" stroke-width="1.5"/>
+          <rect x="3" y="4" width="8" height="6" rx="0.5" fill="none" stroke="#fff" stroke-width="1"/>
+        </svg>Entitas Lemah
+      </button>
+
+      <div class="vr mx-1"></div>
+
+      {{! -- Relasi -- }}
+      <span class="fw-bold me-1" style="font-size:12px;">Relasi:</span>
+      <button id="sf-add-relation" class="btn btn-sm btn-success" title="Belah ketupat — Relasi biasa">
+        <svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:middle;margin-right:3px;">
+          <polygon points="7,1 13,7 7,13 1,7" fill="none" stroke="#fff" stroke-width="1.5"/>
+        </svg>Relasi
+      </button>
+      <button id="sf-add-identifying" class="btn btn-sm btn-warning" title="Belah ketupat ganda — Relasi identifikasi (untuk entitas lemah)">
+        <svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:middle;margin-right:3px;">
+          <polygon points="7,1 13,7 7,13 1,7" fill="none" stroke="#fff" stroke-width="1.5"/>
+          <polygon points="7,3 11,7 7,11 3,7" fill="none" stroke="#fff" stroke-width="1"/>
+        </svg>Relasi Identifikasi
+      </button>
+
+      <div class="vr mx-1"></div>
+
+      {{! -- Atribut -- }}
+      <span class="fw-bold me-1" style="font-size:12px;">Atribut:</span>
+      <button id="sf-add-attribute" class="btn btn-sm btn-secondary" title="Oval — Atribut biasa">
+        <svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:middle;margin-right:3px;">
+          <ellipse cx="7" cy="7" rx="6" ry="4" fill="none" stroke="#fff" stroke-width="1.5"/>
+        </svg>Atribut
+      </button>
+      <button id="sf-add-key-attr" class="btn btn-sm btn-primary" title="Oval + teks bergaris bawah — Atribut kunci (Primary Key)">
+        <svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:middle;margin-right:3px;">
+          <ellipse cx="7" cy="7" rx="6" ry="4" fill="none" stroke="#fff" stroke-width="1.5"/>
+          <line x1="3" y1="10" x2="11" y2="10" stroke="#fff" stroke-width="1"/>
+        </svg>Atribut Kunci
+      </button>
+      <button id="sf-add-derived" class="btn btn-sm btn-secondary" title="Oval putus-putus — Atribut turunan (dihitung dari atribut lain)">
+        <svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:middle;margin-right:3px;">
+          <ellipse cx="7" cy="7" rx="6" ry="4" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3,1.5"/>
+        </svg>Atribut Turunan
+      </button>
+      <button id="sf-add-multi" class="btn btn-sm btn-secondary" title="Oval ganda — Atribut multivalued (bisa punya banyak nilai)">
+        <svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:middle;margin-right:3px;">
+          <ellipse cx="7" cy="7" rx="6" ry="4" fill="none" stroke="#fff" stroke-width="1.5"/>
+          <ellipse cx="7" cy="7" rx="4" ry="2.5" fill="none" stroke="#fff" stroke-width="1"/>
+        </svg>Atribut Multival
+      </button>
+
+      <div class="vr mx-1"></div>
+
+      {{! -- Aksi -- }}
+      <button id="sf-validate" class="btn btn-sm btn-info text-white" title="Validasi diagram ERD">
+        <i class="fa fa-check-circle"></i> Validasi
+      </button>
+      <button id="sf-generate-ddl" class="btn btn-sm btn-dark" title="Generate SQL DDL dari diagram">
+        <i class="fa fa-code"></i> Generate DDL
+      </button>
+      <button id="sf-clear" class="btn btn-sm btn-outline-secondary" title="Bersihkan kanvas">
+        <i class="fa fa-trash"></i> Bersihkan
+      </button>
+
+      <div class="vr mx-1"></div>
+
+      <button id="sf-submit" class="btn btn-sm btn-danger {{#submitted}}disabled{{/submitted}}" title="Kumpulkan desain final">
+        <i class="fa fa-paper-plane"></i>
+        {{#submitted}}Sudah Dikumpulkan{{/submitted}}
+        {{^submitted}}Kumpulkan Desain{{/submitted}}
+      </button>
+    </div>
+  </div>
+
+  {{! ====== LEGENDA ERD ====== }}
+  <div class="card mb-2 px-3 py-2" style="background:#f8f9fa;">
+    <div class="d-flex flex-wrap gap-3 align-items-center" style="font-size:11px;">
+      <strong style="font-size:12px;">Legenda:</strong>
+
+      <span class="d-flex align-items-center gap-1">
+        <svg width="28" height="20" viewBox="0 0 28 20">
+          <rect x="1" y="2" width="26" height="16" rx="2" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+        </svg> Entitas
+      </span>
+      <span class="d-flex align-items-center gap-1">
+        <svg width="28" height="20" viewBox="0 0 28 20">
+          <rect x="1" y="2" width="26" height="16" rx="2" fill="#fce8e6" stroke="#b31412" stroke-width="2"/>
+          <rect x="4" y="5" width="20" height="10" rx="1" fill="none" stroke="#b31412" stroke-width="1.5"/>
+        </svg> Entitas Lemah
+      </span>
+      <span class="d-flex align-items-center gap-1">
+        <svg width="28" height="20" viewBox="0 0 28 20">
+          <polygon points="14,2 27,10 14,18 1,10" fill="#e6f4ea" stroke="#188038" stroke-width="2"/>
+        </svg> Relasi
+      </span>
+      <span class="d-flex align-items-center gap-1">
+        <svg width="28" height="20" viewBox="0 0 28 20">
+          <polygon points="14,2 27,10 14,18 1,10" fill="#fef7e0" stroke="#e37400" stroke-width="2"/>
+          <polygon points="14,5 24,10 14,15 4,10" fill="none" stroke="#e37400" stroke-width="1.5"/>
+        </svg> Rel. Identifikasi
+      </span>
+      <span class="d-flex align-items-center gap-1">
+        <svg width="36" height="20" viewBox="0 0 36 20">
+          <ellipse cx="18" cy="10" rx="17" ry="8" fill="#f1f3f4" stroke="#5f6368" stroke-width="1.5"/>
+        </svg> Atribut
+      </span>
+      <span class="d-flex align-items-center gap-1">
+        <svg width="36" height="20" viewBox="0 0 36 20">
+          <ellipse cx="18" cy="10" rx="17" ry="8" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5"/>
+          <line x1="6" y1="17" x2="30" y2="17" stroke="#1a73e8" stroke-width="1.5"/>
+        </svg> Atribut Kunci
+      </span>
+      <span class="d-flex align-items-center gap-1">
+        <svg width="36" height="20" viewBox="0 0 36 20">
+          <ellipse cx="18" cy="10" rx="17" ry="8" fill="#f8f9fa" stroke="#5f6368" stroke-width="1.5" stroke-dasharray="4,2"/>
+        </svg> Atribut Turunan
+      </span>
+      <span class="d-flex align-items-center gap-1">
+        <svg width="36" height="20" viewBox="0 0 36 20">
+          <ellipse cx="18" cy="10" rx="17" ry="8" fill="#f1f3f4" stroke="#5f6368" stroke-width="1.5"/>
+          <ellipse cx="18" cy="10" rx="12" ry="5" fill="none" stroke="#5f6368" stroke-width="1.5"/>
+        </svg> Multivalued
+      </span>
+      <span class="d-flex align-items-center gap-1">
+        <svg width="36" height="14" viewBox="0 0 36 14">
+          <line x1="0" y1="7" x2="36" y2="7" stroke="#333" stroke-width="1.5"/>
+          <line x1="0" y1="4" x2="0" y2="10" stroke="#333" stroke-width="1.5"/>
+          <line x1="0" y1="4" x2="0" y2="10" stroke="#333" stroke-width="1.5"/>
+        </svg> Partisipasi Total
+      </span>
+      <span class="d-flex align-items-center gap-1">
+        <svg width="36" height="14" viewBox="0 0 36 14">
+          <!-- crow's foot -->
+          <line x1="0" y1="7" x2="36" y2="7" stroke="#333" stroke-width="1.5"/>
+          <line x1="36" y1="7" x2="26" y2="3" stroke="#333" stroke-width="1.5"/>
+          <line x1="36" y1="7" x2="26" y2="11" stroke="#333" stroke-width="1.5"/>
+        </svg> Kardinalitas N/M
+      </span>
+    </div>
+  </div>
+
+  <div class="row g-2">
+    {{! ====== CANVAS SVG ====== }}
+    <div class="col-md-8">
+      <div class="card h-100">
+        <div class="card-header d-flex justify-content-between align-items-center py-2">
+          <span><i class="fa fa-project-diagram"></i> <strong>Canvas ER Diagram</strong></span>
+          <small class="text-muted">Klik kanan node untuk opsi · Drag untuk pindah</small>
+        </div>
+        <div class="card-body p-0">
+          <div id="sf-canvas" style="width:100%;height:560px;position:relative;overflow:hidden;background:#fafafa;border-radius:0 0 4px 4px;background-image:radial-gradient(#dee2e6 1px, transparent 1px);background-size:24px 24px;">
+            {{! Node dan garis koneksi dirender oleh JS sebagai SVG }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {{! ====== PANEL KANAN ====== }}
+    <div class="col-md-4">
+
+      {{! Properti node/edge }}
+      <div class="card mb-2" id="sf-properties-panel">
+        <div class="card-header py-2"><i class="fa fa-sliders-h"></i> <strong>Properti</strong></div>
+        <div class="card-body py-2 px-3" id="sf-properties-content" style="max-height:240px;overflow-y:auto;">
+          <p class="text-muted small mb-0">Klik node untuk edit properti, atau klik kanan untuk opsi koneksi.</p>
+        </div>
+      </div>
+
+      {{! Hasil Validasi }}
+      <div class="card mb-2" id="sf-validation-panel" style="display:none">
+        <div class="card-header py-2"><i class="fa fa-check-circle"></i> <strong>Hasil Validasi</strong></div>
+        <div class="card-body py-2 px-3" id="sf-validation-content" style="max-height:180px;overflow-y:auto;"></div>
+      </div>
+
+      {{! Generated DDL }}
+      <div class="card" id="sf-ddl-panel" style="display:none">
+        <div class="card-header py-2 d-flex justify-content-between align-items-center">
+          <span><i class="fa fa-code"></i> <strong>Generated DDL</strong></span>
+          <button id="sf-copy-ddl" class="btn btn-xs btn-outline-secondary py-0 px-2" style="font-size:11px;">📋 Salin</button>
+        </div>
+        <div class="card-body p-2">
+          <pre id="sf-ddl-output" class="m-0" style="font-size:10px;max-height:260px;overflow-y:auto;white-space:pre;"></pre>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  {{#duedate}}
+  <div class="alert alert-warning mt-2 py-2">
+    <i class="fa fa-clock"></i> Batas waktu pengumpulan: <strong>{{duedate}}</strong>
+  </div>
+  {{/duedate}}
+
+</div>

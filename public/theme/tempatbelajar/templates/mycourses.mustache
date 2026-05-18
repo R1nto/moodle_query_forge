@@ -1,0 +1,70 @@
+{{!
+    Template: theme_tempatbelajar/mycourses
+    Tampilan kartu kursus yang lebih berwarna dan hidup
+}}
+<div class="tb-mycourses-wrap">
+
+  {{#courses}}
+  <div class="tb-course-card-v2" data-course-id="{{id}}">
+
+    {{! Thumb with gradient based on course index }}
+    <div class="tb-course-thumb-v2" style="background: {{gradientbg}}">
+      <div class="tb-course-thumb-emoji">{{emoji}}</div>
+      <div class="tb-course-thumb-overlay"></div>
+      {{#hasprogress}}
+      <div class="tb-course-progress-ring">
+        <svg viewBox="0 0 36 36" width="48" height="48">
+          <circle class="tb-ring-bg" cx="18" cy="18" r="15.9"/>
+          <circle class="tb-ring-fill" cx="18" cy="18" r="15.9"
+            stroke-dasharray="{{progress}}, 100"
+            style="stroke:{{progresscolor}};"/>
+        </svg>
+        <span class="tb-ring-pct">{{progress}}%</span>
+      </div>
+      {{/hasprogress}}
+    </div>
+
+    <div class="tb-course-body-v2">
+      <div class="tb-course-cat-v2" style="color:{{catcolor}}">{{categoryname}}</div>
+      <h3 class="tb-course-name-v2">
+        <a href="{{viewurl}}">{{fullname}}</a>
+      </h3>
+
+      {{#hasprogress}}
+      <div class="tb-progress-wrap-v2">
+        <div class="tb-progress-bar-v2">
+          <div class="tb-progress-fill-v2" style="width:{{progress}}%;background:{{progresscolor}};"></div>
+        </div>
+        <span class="tb-progress-pct-v2">{{progress}}%</span>
+      </div>
+      {{/hasprogress}}
+    </div>
+
+    <div class="tb-course-footer-v2">
+      {{#teachers}}
+      <div class="tb-course-teacher">
+        <div class="tb-teacher-avatar" style="background:{{avatarcolor}}">{{initials}}</div>
+        <span>{{fullname}}</span>
+      </div>
+      {{/teachers}}
+      {{#duedate}}
+      <span class="tb-badge {{badgeclass}}">{{duedatelabel}}</span>
+      {{/duedate}}
+      <a href="{{viewurl}}" class="tb-course-go">
+        <i class="fa fa-arrow-right"></i>
+      </a>
+    </div>
+
+  </div>
+  {{/courses}}
+
+  {{^courses}}
+  <div class="tb-no-courses">
+    <div class="tb-no-courses-icon">📚</div>
+    <h3>Belum ada kursus</h3>
+    <p>Kamu belum terdaftar di kursus manapun.</p>
+    <a href="{{courseindexurl}}" class="btn btn-primary">Jelajahi Kursus</a>
+  </div>
+  {{/courses}}
+
+</div>

@@ -1,0 +1,1079 @@
+/* ============================================================
+   TEMPAT BELAJAR — Admin CSS v4
+   Layout: Native Moodle-style horizontal tabs
+   ============================================================ */
+
+/* ── ADMIN TOPBAR ─────────────────────────────────────────── */
+.tb-admin-topbar {
+    background: linear-gradient(90deg, #0A1628 0%, #162040 100%) !important;
+}
+.tb-admin-topbar::after {
+    background: linear-gradient(90deg,
+        #A78BFA, #5C7CFA, #4ECDC4, #6BCB77,
+        #FFE66D, #FF9F43, #FF6B6B, #A78BFA) !important;
+    background-size: 300% 100% !important;
+    animation: tb-rainbow 6s linear infinite !important;
+}
+
+/* Site nav (Home · Dashboard · My courses · Site administration) */
+.tb-sitenav {
+    display: flex;
+    gap: 2px;
+    flex: 1;
+    margin-left: 12px;
+}
+.tb-sitenav a {
+    color: rgba(255,255,255,0.65);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 6px 13px;
+    border-radius: var(--tb-radius-md);
+    text-decoration: none;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+.tb-sitenav a:hover { color: #fff; background: rgba(255,255,255,0.1); }
+.tb-sitenav-admin {
+    color: #FFE66D !important;
+    font-weight: 700 !important;
+}
+.tb-sitenav-admin:hover { background: rgba(255,230,109,0.12) !important; }
+
+/* Top icon buttons */
+.tb-topicon {
+    width: 34px; height: 34px;
+    background: rgba(255,255,255,0.08);
+    border-radius: var(--tb-radius-md);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.75); font-size: 15px;
+    text-decoration: none;
+    transition: background 0.15s;
+}
+.tb-topicon:hover { background: rgba(255,255,255,0.16); color: #fff; }
+
+/* Avatar for admin */
+.tb-avatar-admin {
+    background: linear-gradient(135deg, #A78BFA, #F368E0) !important;
+    box-shadow: 0 2px 8px rgba(167,139,250,0.45) !important;
+}
+
+/* ── EDIT MODE TOGGLE — looks like Moodle native switch ───── */
+.tb-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: opacity 0.15s;
+    cursor: pointer;
+    padding: 4px 0;
+}
+.tb-edit-btn:hover { opacity: 0.85; text-decoration: none; }
+.tb-edit-label {
+    color: rgba(255,255,255,0.75);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+.tb-edit-toggle {
+    width: 42px; height: 24px;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.2);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    position: relative;
+    transition: background 0.2s, border-color 0.2s;
+    flex-shrink: 0;
+}
+.tb-edit-toggle.on {
+    background: #FF9F43;
+    border-color: #FF9F43;
+}
+.tb-edit-knob {
+    position: absolute;
+    top: 2px; left: 2px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.2s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+.tb-edit-toggle.on .tb-edit-knob {
+    transform: translateX(18px);
+}
+
+/* Responsive: hide label on small */
+@media (max-width: 768px) {
+    .tb-edit-label { display: none; }
+}
+
+/* ── EDIT MODE BANNER ─────────────────────────────────────── */
+.tb-editmode-banner {
+    background: linear-gradient(90deg, #FF9F43, #FFE66D);
+    color: #7A4A00;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+.tb-editmode-banner i { font-size: 14px; }
+.tb-editmode-off {
+    margin-left: 12px;
+    background: rgba(0,0,0,0.12);
+    color: #7A4A00;
+    padding: 3px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: background 0.15s;
+}
+.tb-editmode-off:hover { background: rgba(0,0,0,0.2); color: #7A4A00; }
+
+/* Edit active — block outlines */
+body.editing .block {
+    border: 2px dashed rgba(255,159,67,0.45) !important;
+    border-radius: var(--tb-radius-lg) !important;
+}
+body.editing .block:hover {
+    border-color: #FF9F43 !important;
+    box-shadow: 0 0 0 3px rgba(255,159,67,0.12) !important;
+}
+
+/* ── SITE ADMINISTRATION HEADER ───────────────────────────── */
+.tb-siteadmin-header {
+    background: var(--tb-surface);
+    border-bottom: 1px solid var(--tb-border);
+}
+.tb-siteadmin-header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 28px;
+}
+
+/* Title row */
+.tb-siteadmin-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 0 16px;
+    gap: 16px;
+}
+.tb-siteadmin-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--tb-text);
+    letter-spacing: -0.4px;
+    margin: 0;
+}
+
+/* Search box — right side of header */
+.tb-siteadmin-search {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+.tb-siteadmin-searchinput {
+    height: 38px;
+    border: 1.5px solid #D0D5DD;
+    border-right: none;
+    border-radius: var(--tb-radius-md) 0 0 var(--tb-radius-md);
+    padding: 0 14px;
+    font-size: 13.5px;
+    font-family: inherit;
+    color: var(--tb-text);
+    width: 220px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    background: var(--tb-surface);
+}
+.tb-siteadmin-searchinput:focus {
+    outline: none;
+    border-color: var(--tb-accent2);
+    box-shadow: 0 0 0 3px rgba(55,138,221,0.12);
+}
+.tb-siteadmin-searchinput::placeholder { color: #9CA3AF; }
+.tb-siteadmin-searchbtn {
+    height: 38px;
+    width: 40px;
+    background: var(--tb-accent2);
+    border: none;
+    border-radius: 0 var(--tb-radius-md) var(--tb-radius-md) 0;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.15s;
+    display: flex; align-items: center; justify-content: center;
+}
+.tb-siteadmin-searchbtn:hover { background: var(--tb-primary); }
+
+/* ── HORIZONTAL TABS — matching Moodle native exactly ─────── */
+.tb-siteadmin-tabs {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.tb-siteadmin-tabs::-webkit-scrollbar { display: none; }
+.tb-siteadmin-tab {
+    position: relative;
+    display: inline-block;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tb-text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.15s;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px; /* overlap header border */
+}
+.tb-siteadmin-tab:hover {
+    color: var(--tab-color, var(--tb-accent2));
+    text-decoration: none;
+}
+.tb-siteadmin-tab.active {
+    color: var(--tab-color, var(--tb-accent2));
+    border-bottom-color: var(--tab-color, var(--tb-accent2));
+    font-weight: 700;
+}
+
+/* ── QUICK STATS BAR ──────────────────────────────────────── */
+.tb-admin-qs-wrap {
+    background: var(--tb-surface);
+    border-bottom: 1px solid var(--tb-border);
+    padding: 16px 28px;
+}
+.tb-admin-qs-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+.tb-admin-quickstats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+.tb-admin-qs-card {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--tb-bg);
+    border: 1px solid var(--tb-border);
+    border-radius: var(--tb-radius-lg);
+    padding: 14px 18px;
+    transition: box-shadow 0.15s, transform 0.15s;
+}
+.tb-admin-qs-card:hover {
+    box-shadow: var(--tb-shadow-md);
+    transform: translateY(-2px);
+}
+.tb-admin-qs-icon {
+    width: 44px; height: 44px;
+    border-radius: var(--tb-radius-md);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+}
+.tb-admin-qs-val {
+    font-size: 22px; font-weight: 800; line-height: 1;
+}
+.tb-admin-qs-lbl {
+    font-size: 11px; font-weight: 600;
+    color: var(--tb-text-muted); margin-top: 4px;
+    text-transform: uppercase; letter-spacing: 0.4px;
+}
+
+/* ── MAIN BODY ────────────────────────────────────────────── */
+.tb-siteadmin-body {
+    background: var(--tb-bg);
+    min-height: calc(100vh - 60px - 200px);
+    padding: 28px 0 48px;
+}
+.tb-siteadmin-body-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 28px;
+}
+
+/* ── SUB-MENU (link list on index page) ───────────────────── */
+.tb-siteadmin-submenu {
+    margin-bottom: 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 6px 24px;
+}
+.tb-submenu-link {
+    color: var(--tb-accent2);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 4px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.12s, gap 0.12s;
+}
+.tb-submenu-link::before {
+    content: '';
+    display: inline-block;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.5;
+    flex-shrink: 0;
+    transition: opacity 0.12s;
+}
+.tb-submenu-link:hover {
+    color: var(--tb-primary);
+    text-decoration: none;
+}
+.tb-submenu-link:hover::before { opacity: 1; }
+
+/* ── ADMIN CONTENT AREA ───────────────────────────────────── */
+.tb-admin-content { }
+
+/* Page heading */
+.tb-admin-content h1.h2,
+.tb-admin-content .page-header-headings h1,
+.tb-admin-content h2 {
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    color: var(--tb-text) !important;
+    margin-bottom: 20px !important;
+    letter-spacing: -0.3px !important;
+}
+
+/* Admin settings sections (fieldset) */
+.tb-admin-content fieldset.adminsettings {
+    border: 1px solid var(--tb-border) !important;
+    border-radius: var(--tb-radius-lg) !important;
+    padding: 0 !important;
+    margin-bottom: 20px !important;
+    overflow: hidden;
+    box-shadow: var(--tb-shadow-sm);
+    background: var(--tb-surface);
+}
+.tb-admin-content fieldset.adminsettings legend {
+    background: linear-gradient(135deg, #EEF2FF, #EDE9FE) !important;
+    width: 100% !important;
+    padding: 12px 20px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    color: var(--tb-indigo) !important;
+    border-bottom: 1px solid var(--tb-border) !important;
+    margin: 0 !important;
+    float: none !important;
+}
+
+/* Individual setting rows */
+.tb-admin-content .form-defaultinfo,
+.tb-admin-content .defaultsnext {
+    padding: 14px 20px !important;
+    border-bottom: 1px solid rgba(0,0,0,0.04) !important;
+}
+.tb-admin-content .defaultsnext:last-child { border-bottom: none !important; }
+.tb-admin-content .defaultsnext:hover { background: rgba(92,124,250,0.02) !important; }
+
+/* Admin tables */
+.tb-admin-content .generaltable {
+    background: var(--tb-surface) !important;
+    border-radius: var(--tb-radius-lg) !important;
+    overflow: hidden !important;
+    box-shadow: var(--tb-shadow-sm) !important;
+    border: 1px solid var(--tb-border) !important;
+    width: 100%;
+}
+.tb-admin-content .generaltable thead th {
+    background: linear-gradient(135deg, #EEF2FF, #EDE9FE) !important;
+    color: var(--tb-indigo) !important;
+    font-weight: 800 !important;
+    font-size: 11px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    border-bottom: 1px solid rgba(92,124,250,0.15) !important;
+    padding: 12px 16px !important;
+}
+.tb-admin-content .generaltable td {
+    padding: 10px 16px !important;
+    font-size: 13.5px !important;
+    vertical-align: middle !important;
+    border-bottom: 1px solid rgba(0,0,0,0.04) !important;
+}
+.tb-admin-content .generaltable tbody tr:last-child td { border-bottom: none !important; }
+.tb-admin-content .generaltable tbody tr:hover { background: rgba(92,124,250,0.02) !important; }
+
+/* Admin overview block cards */
+.tb-admin-content .adminblock {
+    background: var(--tb-surface) !important;
+    border: 1px solid var(--tb-border) !important;
+    border-radius: var(--tb-radius-lg) !important;
+    overflow: hidden !important;
+    box-shadow: var(--tb-shadow-sm) !important;
+    margin-bottom: 16px !important;
+    transition: box-shadow 0.15s !important;
+}
+.tb-admin-content .adminblock:hover { box-shadow: var(--tb-shadow-md) !important; }
+.tb-admin-content .adminblock h4 {
+    background: linear-gradient(135deg, #EEF2FF, #EDE9FE) !important;
+    padding: 12px 18px !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    color: var(--tb-indigo) !important;
+    border-bottom: 1px solid var(--tb-border) !important;
+}
+.tb-admin-content .adminblock .content { padding: 12px 18px !important; }
+.tb-admin-content .adminblock .content a {
+    display: block !important;
+    padding: 5px 0 !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    color: var(--tb-accent2) !important;
+    text-decoration: none !important;
+    border-bottom: 1px solid rgba(0,0,0,0.04) !important;
+    transition: color 0.12s, padding-left 0.15s !important;
+}
+.tb-admin-content .adminblock .content a:last-child { border-bottom: none !important; }
+.tb-admin-content .adminblock .content a:hover {
+    color: var(--tb-primary) !important;
+    padding-left: 6px !important;
+}
+
+/* Plugin list status icons */
+.tb-admin-content .icon.fa-check-circle { color: var(--tb-green) !important; }
+.tb-admin-content .icon.fa-times-circle { color: var(--tb-coral) !important; }
+.tb-admin-content .icon.fa-warning     { color: var(--tb-orange) !important; }
+
+/* Environment checks */
+.tb-admin-content .environmenttable td.ok    { color: var(--tb-green)  !important; font-weight: 700 !important; }
+.tb-admin-content .environmenttable td.warn  { color: var(--tb-orange) !important; font-weight: 700 !important; }
+.tb-admin-content .environmenttable td.error { color: var(--tb-coral)  !important; font-weight: 700 !important; }
+
+/* Moodle native section headings inside admin pages */
+.tb-admin-content .section-header h3,
+.tb-admin-content .sectionname {
+    font-weight: 800 !important;
+    color: var(--tb-indigo) !important;
+    font-size: 15px !important;
+}
+
+/* ── ADMIN FOOTER ─────────────────────────────────────────── */
+.tb-admin-footer {
+    background: linear-gradient(90deg, #06101E 0%, #0F2440 100%) !important;
+    border-top: 3px solid transparent !important;
+    border-image: linear-gradient(90deg, #A78BFA, #5C7CFA, #4ECDC4) 1 !important;
+    margin-top: 0 !important;
+}
+
+/* ── RESPONSIVE ───────────────────────────────────────────── */
+@media (max-width: 860px) {
+    .tb-siteadmin-title-row { flex-direction: column; align-items: flex-start; }
+    .tb-siteadmin-searchinput { width: 160px; }
+    .tb-admin-quickstats { grid-template-columns: repeat(2, 1fr); }
+    .tb-siteadmin-body-inner { padding: 0 16px; }
+    .tb-siteadmin-header-inner { padding: 0 16px; }
+    .tb-admin-qs-wrap { padding: 14px 16px; }
+}
+@media (max-width: 540px) {
+    .tb-sitenav { display: none; }
+    .tb-siteadmin-title { font-size: 20px; }
+    .tb-admin-quickstats { grid-template-columns: 1fr 1fr; }
+    .tb-siteadmin-submenu { grid-template-columns: 1fr 1fr; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   SITE ADMIN — Layout sidebar + content
+══════════════════════════════════════════════════════════ */
+.tb-siteadmin-body {
+    background: var(--tb-bg);
+    min-height: calc(100vh - 60px - 140px);
+    padding: 0;
+}
+.tb-siteadmin-layout {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 28px 48px;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+/* ── SIDE MENU ─────────────────────────────────────────── */
+.tb-siteadmin-sidemenu {
+    background: var(--tb-surface);
+    border: 1px solid var(--tb-border);
+    border-radius: var(--tb-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--tb-shadow-sm);
+    position: sticky;
+    top: 72px;          /* below topbar */
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(92,124,250,0.2) transparent;
+}
+.tb-siteadmin-sidemenu::-webkit-scrollbar { width: 4px; }
+.tb-siteadmin-sidemenu::-webkit-scrollbar-thumb {
+    background: rgba(92,124,250,0.2); border-radius: 99px;
+}
+
+/* Category heading */
+.tb-sa-group {
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.tb-sa-group:last-child { border-bottom: none; }
+
+.tb-sa-cat {
+    display: block;
+    padding: 9px 16px 7px;
+    font-size: 11px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.6px;
+    color: var(--tb-text-muted);
+    text-decoration: none;
+    background: linear-gradient(135deg,
+        rgba(92,124,250,0.05),
+        rgba(167,139,250,0.03));
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    transition: color 0.12s;
+}
+.tb-sa-cat:hover { color: var(--tb-indigo); text-decoration: none; }
+
+/* Individual link */
+.tb-sa-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px 7px 22px;
+    font-size: 13px; font-weight: 500;
+    color: var(--tb-accent2);
+    text-decoration: none;
+    transition: background 0.12s, color 0.12s, padding-left 0.12s;
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+    position: relative;
+}
+.tb-sa-link:last-child { border-bottom: none; }
+.tb-sa-link::before {
+    content: '';
+    display: inline-block;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.45;
+    flex-shrink: 0;
+    transition: opacity 0.12s;
+}
+.tb-sa-link:hover {
+    background: rgba(92,124,250,0.05);
+    color: var(--tb-primary);
+    padding-left: 26px;
+    text-decoration: none;
+}
+.tb-sa-link:hover::before { opacity: 1; }
+.tb-sa-link.active {
+    color: var(--tb-indigo);
+    font-weight: 700;
+    background: rgba(92,124,250,0.07);
+    padding-left: 26px;
+}
+.tb-sa-link.active::after {
+    content: '';
+    position: absolute; left: 0; top: 4px; bottom: 4px;
+    width: 3px;
+    background: var(--tb-indigo);
+    border-radius: 0 99px 99px 0;
+}
+
+/* Ungrouped links (before first category) */
+.tb-siteadmin-sidemenu > .tb-sa-link {
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    padding-left: 16px;
+}
+.tb-siteadmin-sidemenu > .tb-sa-link:hover { padding-left: 20px; }
+.tb-siteadmin-sidemenu > .tb-sa-link.active { padding-left: 20px; }
+
+/* ── ADMIN CONTENT ─────────────────────────────────────── */
+.tb-admin-content {
+    min-width: 0;
+}
+.tb-admin-content h2,
+.tb-admin-content h1.h2,
+.tb-admin-content .page-header-headings h1 {
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    color: var(--tb-text) !important;
+    margin-bottom: 20px !important;
+    letter-spacing: -0.3px !important;
+    padding-bottom: 14px !important;
+    border-bottom: 2px solid var(--tb-indigo-lt) !important;
+}
+
+/* Admin settings fieldset */
+.tb-admin-content fieldset.adminsettings {
+    border: 1px solid var(--tb-border) !important;
+    border-radius: var(--tb-radius-lg) !important;
+    padding: 0 !important;
+    margin-bottom: 20px !important;
+    overflow: hidden;
+    box-shadow: var(--tb-shadow-sm);
+    background: var(--tb-surface);
+}
+.tb-admin-content fieldset.adminsettings legend {
+    background: linear-gradient(135deg,#EEF2FF,#EDE9FE) !important;
+    width: 100% !important; padding: 12px 20px !important;
+    font-size: 13px !important; font-weight: 800 !important;
+    color: var(--tb-indigo) !important;
+    border-bottom: 1px solid var(--tb-border) !important;
+    margin: 0 !important; float: none !important;
+}
+.tb-admin-content .defaultsnext {
+    padding: 14px 20px !important;
+    border-bottom: 1px solid rgba(0,0,0,0.04) !important;
+}
+.tb-admin-content .defaultsnext:last-child { border-bottom: none !important; }
+.tb-admin-content .defaultsnext:hover { background: rgba(92,124,250,0.02) !important; }
+
+/* Tables in admin */
+.tb-admin-content .generaltable {
+    background: var(--tb-surface) !important;
+    border-radius: var(--tb-radius-lg) !important;
+    overflow: hidden !important;
+    box-shadow: var(--tb-shadow-sm) !important;
+    border: 1px solid var(--tb-border) !important;
+    width: 100%;
+}
+.tb-admin-content .generaltable thead th {
+    background: linear-gradient(135deg,#EEF2FF,#EDE9FE) !important;
+    color: var(--tb-indigo) !important;
+    font-weight: 800 !important; font-size: 11px !important;
+    text-transform: uppercase !important; letter-spacing: 0.5px !important;
+    border-bottom: 1px solid rgba(92,124,250,0.15) !important;
+    padding: 12px 16px !important;
+}
+.tb-admin-content .generaltable td {
+    padding: 10px 16px !important;
+    font-size: 13.5px !important;
+    vertical-align: middle !important;
+    border-bottom: 1px solid rgba(0,0,0,0.04) !important;
+}
+.tb-admin-content .generaltable tbody tr:last-child td { border-bottom: none !important; }
+.tb-admin-content .generaltable tbody tr:hover { background: rgba(92,124,250,0.02) !important; }
+
+/* Admin block cards (overview page) */
+.tb-admin-content .adminblock {
+    background: var(--tb-surface) !important;
+    border: 1px solid var(--tb-border) !important;
+    border-radius: var(--tb-radius-lg) !important;
+    overflow: hidden !important;
+    box-shadow: var(--tb-shadow-sm) !important;
+    margin-bottom: 16px !important;
+    transition: box-shadow 0.15s !important;
+}
+.tb-admin-content .adminblock:hover { box-shadow: var(--tb-shadow-md) !important; }
+.tb-admin-content .adminblock h4 {
+    background: linear-gradient(135deg,#EEF2FF,#EDE9FE) !important;
+    padding: 12px 18px !important; margin: 0 !important;
+    font-size: 13px !important; font-weight: 800 !important;
+    color: var(--tb-indigo) !important;
+    border-bottom: 1px solid var(--tb-border) !important;
+}
+.tb-admin-content .adminblock .content { padding: 10px 18px !important; }
+.tb-admin-content .adminblock .content a {
+    display: block !important;
+    padding: 5px 0 !important;
+    font-size: 13.5px !important; font-weight: 500 !important;
+    color: var(--tb-accent2) !important;
+    text-decoration: none !important;
+    border-bottom: 1px solid rgba(0,0,0,0.04) !important;
+    transition: color 0.12s, padding-left 0.12s !important;
+}
+.tb-admin-content .adminblock .content a:last-child { border-bottom: none !important; }
+.tb-admin-content .adminblock .content a:hover {
+    color: var(--tb-primary) !important;
+    padding-left: 6px !important;
+}
+
+/* Plugin status icons */
+.tb-admin-content .icon.fa-check-circle { color: var(--tb-green) !important; }
+.tb-admin-content .icon.fa-times-circle { color: var(--tb-coral) !important; }
+.tb-admin-content .icon.fa-warning     { color: var(--tb-orange) !important; }
+
+/* Environment checks */
+.tb-admin-content .environmenttable td.ok    { color: var(--tb-green)  !important; font-weight: 700 !important; }
+.tb-admin-content .environmenttable td.warn  { color: var(--tb-orange) !important; font-weight: 700 !important; }
+.tb-admin-content .environmenttable td.error { color: var(--tb-coral)  !important; font-weight: 700 !important; }
+
+/* ── ADMIN FOOTER ─────────────────────────────────────── */
+.tb-admin-footer {
+    background: linear-gradient(90deg,#06101E 0%,#0F2440 100%) !important;
+    border-top: 3px solid transparent !important;
+    border-image: linear-gradient(90deg,#A78BFA,#5C7CFA,#4ECDC4) 1 !important;
+    margin-top: 0 !important;
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────── */
+@media (max-width: 960px) {
+    .tb-siteadmin-layout {
+        grid-template-columns: 1fr;
+        padding: 16px;
+        gap: 16px;
+    }
+    .tb-siteadmin-sidemenu {
+        position: static;
+        max-height: 280px;
+    }
+    .tb-admin-quickstats { grid-template-columns: repeat(2,1fr); }
+    .tb-siteadmin-header-inner,
+    .tb-admin-qs-inner { padding: 0 16px; }
+}
+@media (max-width: 540px) {
+    .tb-sitenav { display: none; }
+    .tb-siteadmin-title { font-size: 18px; }
+    .tb-admin-quickstats { grid-template-columns: 1fr 1fr; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   FIX: Sembunyikan menu flat bawaan Moodle di area konten
+   dan rapikan layout admin secara keseluruhan
+══════════════════════════════════════════════════════════ */
+
+/* Moodle merender daftar link admin sebagai teks di dalam
+   #region-main — kita hide bagian itu dan gunakan
+   sidebar kustom kita sendiri */
+
+/* Sembunyikan breadcrumb bawaan Moodle di halaman admin
+   karena kita sudah punya header sendiri */
+.tb-admin-content .breadcrumb-nav,
+.tb-admin-content nav[aria-label="Navigation bar"] {
+    display: none !important;
+}
+
+/* Sembunyikan blok daftar link flat yang dirender Moodle
+   di halaman admin/index.php (Settings navigation tree) */
+.tb-admin-content .settings_tree,
+.tb-admin-content .block_settings,
+.tb-admin-content #settingsnav,
+.tb-admin-content .block.block_settings {
+    display: none !important;
+}
+
+/* Rapikan heading halaman admin */
+.tb-admin-content .page-header-headings {
+    display: none !important;
+}
+
+/* Khusus halaman admin/index.php:
+   Moodle merender list flat sebagai paragraf atau div —
+   sembunyikan semua teks mentah di luar .adminblock */
+body.pagelayout-admin #region-main > .main-inner > *:not(.adminblock):not(.alert):not(form):not(.mform):not(table):not(.que):not(.path-admin-tool):not(#pluginsinstalled):not(.generaltable):not(fieldset):not(.urlselect):not(h2):not(h3):not(h1):not(.environmenttable):not(.plugins-check-table):not(#adminsettings):not(.reportlink):not(dl):not(ul) {
+    /* Ini terlalu broad — gunakan pendekatan spesifik di bawah */
+}
+
+/* Pendekatan terbaik: sembunyikan .all-settings div yang
+   berisi teks link berantakan di admin/index.php */
+.path-admin .all-settings,
+.path-admin > div > .settings-navigation,
+.tb-admin-content .all-settings {
+    display: none !important;
+}
+
+/* Pastikan konten admin utama tidak overflow */
+.tb-admin-content {
+    overflow: hidden;
+}
+
+/* Rapikan form di halaman admin */
+.tb-admin-content .mform {
+    background: var(--tb-surface);
+    border: 1px solid var(--tb-border);
+    border-radius: var(--tb-radius-lg);
+    padding: 24px !important;
+    box-shadow: var(--tb-shadow-sm);
+}
+.tb-admin-content .mform .fitem {
+    padding: 12px 0 !important;
+    border-bottom: 1px solid rgba(0,0,0,0.04) !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+}
+.tb-admin-content .mform .fitem:last-child { border-bottom: none !important; }
+.tb-admin-content .mform .col-md-3 {
+    font-weight: 600 !important;
+    font-size: 13.5px !important;
+    color: var(--tb-text) !important;
+    padding-top: 6px !important;
+    min-width: 200px !important;
+}
+.tb-admin-content .mform .col-md-9 { flex: 1 !important; }
+.tb-admin-content .mform .fdescription {
+    font-size: 12px !important;
+    color: var(--tb-text-muted) !important;
+    margin-top: 4px !important;
+}
+.tb-admin-content .mform .form-submit {
+    margin-top: 20px !important;
+    padding-top: 16px !important;
+    border-top: 1px solid var(--tb-border) !important;
+}
+
+/* ── Rapikan halaman admin/index.php khusus ── */
+
+/* Container utama halaman admin */
+.path-admin #page-content,
+.pagelayout-admin #page-content {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Sembunyikan h2 default "Tempat Belajar" yang muncul
+   karena page_heading() */
+.tb-admin-content > h1,
+.tb-admin-content > h2,
+.tb-admin-content .h2 {
+    display: none !important;
+}
+
+/* Tapi tampilkan h2/h3 di dalam konten form/settings */
+.tb-admin-content .mform h2,
+.tb-admin-content .mform h3,
+.tb-admin-content fieldset h2,
+.tb-admin-content fieldset h3,
+.tb-admin-content .adminblock h4 {
+    display: block !important;
+}
+
+/* Admin block grid di halaman index */
+.tb-admin-content #region-main {
+    padding: 0 !important;
+}
+.tb-admin-content .main-inner {
+    padding: 0 !important;
+}
+
+/* Rapikan daftar adminblock menjadi grid */
+.tb-admin-content .adminblock-container,
+.tb-admin-content #adminsettings {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important;
+    gap: 14px !important;
+    margin-top: 4px !important;
+}
+
+/* Link utama di halaman admin/index.php yang tampil flat */
+.tb-admin-content > a,
+.tb-admin-content .main-inner > a,
+.tb-admin-content #region-main > a {
+    display: none !important;
+}
+
+/* Tapi jangan sembunyikan semua link — hanya yang berada
+   langsung di level atas tanpa wrapper */
+
+/* ── Plugin installer page fix ─────────────────────────── */
+.path-admin-tool-installaddon .tb-admin-content h2 {
+    display: block !important;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    margin-bottom: 20px !important;
+    padding-bottom: 14px !important;
+    border-bottom: 2px solid var(--tb-indigo-lt) !important;
+    color: var(--tb-text) !important;
+}
+
+/* Drag & drop zone */
+.tb-admin-content .filepicker-filelist {
+    border: 2px dashed var(--tb-border) !important;
+    border-radius: var(--tb-radius-lg) !important;
+    padding: 32px !important;
+    text-align: center !important;
+    background: var(--tb-bg) !important;
+    transition: border-color 0.15s !important;
+}
+.tb-admin-content .filepicker-filelist:hover {
+    border-color: var(--tb-indigo) !important;
+    background: var(--tb-indigo-lt) !important;
+}
+.tb-admin-content .fp-content-center { margin: 0 !important; }
+
+/* ── Notifikasi / alert rapikan ─────────────────────────── */
+.tb-admin-content .alert {
+    border-radius: var(--tb-radius-md) !important;
+    border: none !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+}
+
+/* ── OVERRIDE: Pastikan sidebar layout selalu grid ──────── */
+.tb-siteadmin-layout {
+    display: grid !important;
+    grid-template-columns: 260px 1fr !important;
+    gap: 24px !important;
+    max-width: 1280px !important;
+    margin: 0 auto !important;
+    padding: 24px 28px 48px !important;
+    align-items: start !important;
+    background: var(--tb-bg) !important;
+}
+.tb-siteadmin-sidemenu {
+    position: sticky !important;
+    top: 72px !important;
+    max-height: calc(100vh - 90px) !important;
+    overflow-y: auto !important;
+    background: var(--tb-surface) !important;
+    border: 1px solid var(--tb-border) !important;
+    border-radius: var(--tb-radius-lg) !important;
+    box-shadow: var(--tb-shadow-sm) !important;
+}
+
+/* ── Responsive fix ─────────────────────────────────────── */
+@media (max-width: 900px) {
+    .tb-siteadmin-layout {
+        grid-template-columns: 1fr !important;
+        padding: 16px !important;
+    }
+    .tb-siteadmin-sidemenu {
+        position: static !important;
+        max-height: 240px !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════
+   FIX FINAL: Sembunyikan flat settings nav Moodle
+   Pendekatan GLOBAL — tidak bergantung pada wrapper tema
+   Berdasarkan screenshot: teks muncul di luar .tb-admin-content,
+   langsung di dalam #page, #page-content, atau #region-main
+══════════════════════════════════════════════════════════ */
+
+/* ── 1. Sembunyikan semua kontainer navigasi Moodle native ── */
+/* Nav sections yang Moodle inject */
+.pagelayout-admin .tertiary-navigation,
+.pagelayout-admin .secondary-navigation,
+.pagelayout-admin .primary-navigation,
+.pagelayout-admin .context-header,
+.pagelayout-admin .page-header-wrapper,
+.pagelayout-admin .page-header-headings,
+.pagelayout-admin [data-region="tertiary-navigation"],
+.pagelayout-admin [data-region="secondary-navigation"],
+.pagelayout-admin [data-region="flat-navigation"],
+.pagelayout-admin [data-region="settings-navigation"],
+.pagelayout-admin .settings-navigation,
+.pagelayout-admin #region-main-settings-menu,
+.pagelayout-admin .flat-navigation,
+.pagelayout-admin .nav-container,
+#region-main-settings-menu,
+[data-region="flat-navigation"],
+[data-region="settings-navigation"] {
+    display: none !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}
+
+/* ── 2. Target langsung elemen di #page-content yang berisi
+        dump link admin (pola persis dari screenshot) ─────── */
+
+/* Setiap <a> tag langsung di dalam #page, #region-main,
+   .main-inner yang mengarah ke URL admin — sembunyikan */
+body.pagelayout-admin #page > a[href*="/admin/"],
+body.pagelayout-admin #page-content > a[href*="/admin/"],
+body.pagelayout-admin #region-main > a[href*="/admin/"],
+body.pagelayout-admin .main-inner > a[href*="/admin/"],
+body.pagelayout-admin #region-main > a[href*="/user/"],
+body.pagelayout-admin #region-main > a[href*="/course/"],
+body.pagelayout-admin #region-main > a[href*="/report/"],
+body.pagelayout-admin #region-main > a[href*="/grade/"],
+body.pagelayout-admin #region-main > a[href*="/badges/"],
+body.pagelayout-admin #region-main > a[href*="/h5p/"],
+body.pagelayout-admin #region-main > a[href*="/cache/"],
+body.pagelayout-admin #region-main > a[href*="/payment/"],
+body.pagelayout-admin #region-main > a[href*="/tag/"],
+body.pagelayout-admin #region-main > a[href*="/cohort/"],
+body.pagelayout-admin #region-main > a[href*="/message/"],
+body.pagelayout-admin #region-main > a[href*="/backup/"],
+body.pagelayout-admin #region-main > a[href*="/comment/"],
+body.pagelayout-admin #region-main > a[href*="/reportbuilder/"],
+body.pagelayout-admin #region-main > a[href*="marketplace.moodle.com"] {
+    display: none !important;
+}
+
+/* ── 3. Sembunyikan wrapper div/p yang HANYA berisi link admin ─ */
+/* Div tanpa class/id yang berisi >3 link admin = nav dump */
+body.pagelayout-admin .main-inner > div:not([id]):not([class]),
+body.pagelayout-admin .main-inner > p:not([id]):not([class]),
+body.pagelayout-admin #region-main > div:not([id]):not([class]) {
+    display: none !important;
+}
+
+/* Re-show kalau ada konten bermakna di dalamnya */
+body.pagelayout-admin .main-inner > div:has(form),
+body.pagelayout-admin .main-inner > div:has(fieldset),
+body.pagelayout-admin .main-inner > div:has(table),
+body.pagelayout-admin .main-inner > div:has(.mform),
+body.pagelayout-admin .main-inner > div:has(.adminblock),
+body.pagelayout-admin .main-inner > div:has(.generaltable),
+body.pagelayout-admin .main-inner > div:has(.alert),
+body.pagelayout-admin .main-inner > div:has(h2),
+body.pagelayout-admin .main-inner > div:has(h3),
+body.pagelayout-admin .main-inner > div:has(input),
+body.pagelayout-admin .main-inner > div:has(select),
+body.pagelayout-admin .main-inner > div:has(.notifications) {
+    display: block !important;
+}
+
+/* ── 4. Sembunyikan h1/h2 site name di luar form ──────────── */
+body.pagelayout-admin #region-main > h1,
+body.pagelayout-admin #region-main > h2,
+body.pagelayout-admin .main-inner > h1:not(:has(+ form)):not(:has(+ fieldset)),
+body.pagelayout-admin .main-inner > h2:not(:has(+ form)):not(:has(+ fieldset)) {
+    display: none !important;
+}
+
+/* ── 5. Sembunyikan strong/b "Debugging", "Notifications" dll
+        yang muncul sebagai kategori heading di luar context ── */
+body.pagelayout-admin .main-inner > strong:first-child,
+body.pagelayout-admin #region-main > strong:first-child {
+    display: none !important;
+}
+
+/* ── 6. Pastikan konten settings SELALU tampil ─────────────── */
+body.pagelayout-admin .mform,
+body.pagelayout-admin fieldset,
+body.pagelayout-admin fieldset.adminsettings,
+body.pagelayout-admin #adminsettings,
+body.pagelayout-admin .adminblock,
+body.pagelayout-admin .generaltable,
+body.pagelayout-admin .notifications,
+body.pagelayout-admin .alert,
+body.pagelayout-admin .filepickerhidden,
+body.pagelayout-admin .filepicker-filelist,
+body.pagelayout-admin .fp-content,
+body.pagelayout-admin .environmenttable,
+body.pagelayout-admin .plugins-check-table {
+    display: block !important;
+}
+
+/* ── 7. Pastikan sidebar layout tema tampil benar ─────────── */
+.tb-siteadmin-layout {
+    display: grid !important;
+    grid-template-columns: 260px 1fr !important;
+    gap: 28px !important;
+    max-width: 1280px !important;
+    margin: 0 auto !important;
+    padding: 28px 28px 48px !important;
+    align-items: start !important;
+}
+.tb-siteadmin-sidemenu {
+    display: block !important;
+}
+.tb-admin-content {
+    display: block !important;
+    min-width: 0 !important;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 900px) {
+    .tb-siteadmin-layout {
+        grid-template-columns: 1fr !important;
+        padding: 16px !important;
+    }
+}

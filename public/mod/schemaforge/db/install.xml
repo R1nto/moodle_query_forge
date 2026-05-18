@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="mod/schemaforge/db" VERSION="20251006" COMMENT="XMLDB file for mod_schemaforge — Moodle 5.1">
+  <TABLES>
+
+    <TABLE NAME="schemaforge" COMMENT="Setiap instance aktivitas SchemaForge">
+      <FIELDS>
+        <FIELD NAME="id"           TYPE="int"  LENGTH="10" NOTNULL="true"  SEQUENCE="true"  UNSIGNED="true"/>
+        <FIELD NAME="course"       TYPE="int"  LENGTH="10" NOTNULL="true"  UNSIGNED="true"/>
+        <FIELD NAME="name"         TYPE="char" LENGTH="255" NOTNULL="true"/>
+        <FIELD NAME="intro"        TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="introformat"  TYPE="int"  LENGTH="4"  NOTNULL="true"  DEFAULT="0"/>
+        <FIELD NAME="duedate"      TYPE="int"  LENGTH="10" NOTNULL="true"  DEFAULT="0"/>
+        <FIELD NAME="maxscore"     TYPE="int"  LENGTH="4"  NOTNULL="true"  DEFAULT="100"/>
+        <FIELD NAME="timecreated"  TYPE="int"  LENGTH="10" NOTNULL="true"  DEFAULT="0"/>
+        <FIELD NAME="timemodified" TYPE="int"  LENGTH="10" NOTNULL="true"  DEFAULT="0"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary"   TYPE="primary" FIELDS="id"/>
+        <KEY NAME="fk_course" TYPE="foreign" FIELDS="course" REFTABLE="course" REFFIELDS="id"/>
+      </KEYS>
+    </TABLE>
+
+    <TABLE NAME="schemaforge_submissions" COMMENT="Jawaban diagram ER siswa">
+      <FIELDS>
+        <FIELD NAME="id"             TYPE="int"    LENGTH="10" NOTNULL="true"  SEQUENCE="true" UNSIGNED="true"/>
+        <FIELD NAME="schemaforgerid" TYPE="int"    LENGTH="10" NOTNULL="true"  UNSIGNED="true"/>
+        <FIELD NAME="userid"         TYPE="int"    LENGTH="10" NOTNULL="true"  UNSIGNED="true"/>
+        <FIELD NAME="schema_json"    TYPE="text"   NOTNULL="false"/>
+        <FIELD NAME="generated_ddl"  TYPE="text"   NOTNULL="false"/>
+        <FIELD NAME="score"          TYPE="number" LENGTH="10" DECIMALS="2"    NOTNULL="false"/>
+        <FIELD NAME="feedback"       TYPE="text"   NOTNULL="false"/>
+        <FIELD NAME="status"         TYPE="char"   LENGTH="20" NOTNULL="true"  DEFAULT="draft"/>
+        <FIELD NAME="timecreated"    TYPE="int"    LENGTH="10" NOTNULL="true"  DEFAULT="0"/>
+        <FIELD NAME="timemodified"   TYPE="int"    LENGTH="10" NOTNULL="true"  DEFAULT="0"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary"        TYPE="primary" FIELDS="id"/>
+        <KEY NAME="fk_schemaforge" TYPE="foreign" FIELDS="schemaforgerid" REFTABLE="schemaforge" REFFIELDS="id"/>
+        <KEY NAME="fk_user"        TYPE="foreign" FIELDS="userid"         REFTABLE="user"        REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="idx_user_activity" UNIQUE="false" FIELDS="schemaforgerid, userid"/>
+      </INDEXES>
+    </TABLE>
+
+  </TABLES>
+</XMLDB>

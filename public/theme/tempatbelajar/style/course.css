@@ -1,0 +1,297 @@
+/* ============================================================
+   TEMPAT BELAJAR — Course & Profile CSS
+   course.css · Moodle 5.1.3
+   ============================================================ */
+
+/* ══════════════════════════════════════════════════════════
+   EDIT MODE TOGGLE — semua layout
+══════════════════════════════════════════════════════════ */
+.tb-edit-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    text-decoration: none; cursor: pointer; padding: 4px 2px;
+    transition: opacity 0.15s;
+}
+.tb-edit-btn:hover { opacity: 0.85; text-decoration: none; }
+.tb-edit-label {
+    color: rgba(255,255,255,0.75);
+    font-size: 13px; font-weight: 500; white-space: nowrap;
+}
+.tb-edit-toggle {
+    width: 42px; height: 24px; border-radius: 99px;
+    background: rgba(255,255,255,0.2);
+    border: 1.5px solid rgba(255,255,255,0.28);
+    position: relative; transition: background 0.2s, border-color 0.2s;
+    flex-shrink: 0;
+}
+.tb-edit-toggle.on { background: #FF9F43; border-color: #FF9F43; }
+.tb-edit-knob {
+    position: absolute; top: 2px; left: 2px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: #fff; transition: transform 0.2s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+.tb-edit-toggle.on .tb-edit-knob { transform: translateX(18px); }
+
+.tb-editmode-banner {
+    background: linear-gradient(90deg, #FF9F43, #FFE66D);
+    color: #7A4A00; font-size: 13px; font-weight: 700;
+    padding: 9px 24px; display: flex; align-items: center;
+    gap: 10px; justify-content: center;
+}
+.tb-editmode-off {
+    margin-left: 12px; background: rgba(0,0,0,0.12);
+    color: #7A4A00; padding: 3px 12px; border-radius: 99px;
+    font-size: 12px; text-decoration: none; font-weight: 700;
+}
+.tb-editmode-off:hover { background: rgba(0,0,0,0.22); color: #7A4A00; }
+body.editing .block {
+    border: 2px dashed rgba(255,159,67,0.45) !important;
+    border-radius: var(--tb-radius-lg) !important;
+}
+body.editing .block:hover {
+    border-color: #FF9F43 !important;
+    box-shadow: 0 0 0 3px rgba(255,159,67,0.12) !important;
+}
+
+@media (max-width: 768px) {
+    .tb-edit-label { display: none; }
+    .tb-edit-btn { padding: 4px 0; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   COURSE PAGE — Banner header
+══════════════════════════════════════════════════════════ */
+.tb-course-banner {
+    position: relative; overflow: hidden;
+    padding: 36px 0 0;
+}
+.tb-course-banner-glow {
+    position: absolute; top: -60px; right: -60px;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    pointer-events: none;
+}
+.tb-course-banner-inner {
+    max-width: 1180px; margin: 0 auto;
+    padding: 0 28px 28px;
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 20px;
+    position: relative; z-index: 1;
+}
+.tb-course-banner-left {
+    display: flex; align-items: flex-start; gap: 20px; flex: 1;
+}
+.tb-course-banner-emoji {
+    font-size: 52px; flex-shrink: 0;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.25));
+}
+.tb-course-banner-cat {
+    font-size: 11px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.8px;
+    color: rgba(255,255,255,0.5); margin-bottom: 6px;
+}
+.tb-course-banner-title {
+    font-size: 26px; font-weight: 800; color: #fff;
+    margin: 0 0 8px; line-height: 1.25; letter-spacing: -0.4px;
+}
+.tb-course-banner-summary {
+    color: rgba(255,255,255,0.6); font-size: 14px;
+    line-height: 1.55; margin: 0 0 12px; max-width: 600px;
+}
+.tb-course-banner-breadcrumb .breadcrumb {
+    background: none !important; padding: 0 !important; margin: 0 !important;
+    display: flex; flex-wrap: wrap; gap: 4px;
+}
+.tb-course-banner-breadcrumb .breadcrumb-item a { color: rgba(255,255,255,0.6) !important; font-size: 12px !important; text-decoration: none !important; }
+.tb-course-banner-breadcrumb .breadcrumb-item a:hover { color: #fff !important; }
+.tb-course-banner-breadcrumb .breadcrumb-item.active { color: rgba(255,255,255,0.4) !important; font-size: 12px !important; }
+.tb-course-banner-breadcrumb .breadcrumb-item+.breadcrumb-item::before { color: rgba(255,255,255,0.3) !important; }
+
+/* Edit toggle in course banner */
+.tb-course-banner-right { flex-shrink: 0; padding-top: 4px; }
+.tb-course-edit-toggle {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: var(--tb-radius-md);
+    padding: 8px 14px;
+    color: rgba(255,255,255,0.8); font-size: 13px; font-weight: 600;
+    text-decoration: none; transition: background 0.15s;
+}
+.tb-course-edit-toggle:hover { background: rgba(255,255,255,0.18); color: #fff; text-decoration: none; }
+.tb-course-edit-toggle.on { background: rgba(255,159,67,0.25); border-color: rgba(255,159,67,0.5); color: #FFE66D; }
+
+/* ── Course content overrides ── */
+.tb-content-area .course-content { margin-top: 0 !important; }
+
+/* Section headings */
+.tb-content-area .sectionname,
+.tb-content-area li.section .sectionname {
+    font-size: 16px !important; font-weight: 800 !important;
+    color: var(--tb-text) !important; letter-spacing: -0.2px !important;
+}
+/* Section content area */
+.tb-content-area li.section .content {
+    background: var(--tb-surface) !important;
+    border-radius: var(--tb-radius-lg) !important;
+    border: 1px solid var(--tb-border) !important;
+    padding: 16px !important;
+    margin-bottom: 12px !important;
+    box-shadow: var(--tb-shadow-sm) !important;
+}
+/* Activity row */
+.tb-content-area .activity {
+    border-radius: var(--tb-radius-md) !important;
+    padding: 10px 12px !important;
+    transition: background 0.12s !important;
+    border-bottom: 1px solid rgba(0,0,0,0.04) !important;
+}
+.tb-content-area .activity:last-child { border-bottom: none !important; }
+.tb-content-area .activity:hover { background: rgba(92,124,250,0.04) !important; }
+.tb-content-area .activity .activitytitle a {
+    font-weight: 600 !important; color: var(--tb-text) !important;
+    text-decoration: none !important;
+}
+.tb-content-area .activity .activitytitle a:hover { color: var(--tb-indigo) !important; }
+/* Activity icons */
+.tb-content-area .activity .activityicon { border-radius: 8px !important; }
+/* Completion checkbox */
+.tb-content-area .autocompletion input[type=checkbox]:checked { accent-color: var(--tb-green) !important; }
+
+/* ══════════════════════════════════════════════════════════
+   USER PROFILE PAGE
+══════════════════════════════════════════════════════════ */
+.tb-profile-banner {
+    background: linear-gradient(135deg, var(--tb-primary) 0%, var(--tb-primary-dk) 100%);
+    position: relative; overflow: hidden;
+}
+.tb-profile-banner::before {
+    content: ''; position: absolute; top: -80px; right: -80px;
+    width: 320px; height: 320px; border-radius: 50%;
+    background: rgba(93,195,240,0.07); pointer-events: none;
+}
+.tb-profile-banner-inner {
+    max-width: 1180px; margin: 0 auto; padding: 36px 28px 0;
+    display: flex; align-items: flex-start; gap: 28px;
+    flex-wrap: wrap; position: relative; z-index: 1;
+}
+
+/* Avatar */
+.tb-profile-avatar-wrap { position: relative; flex-shrink: 0; }
+.tb-profile-avatar-big {
+    width: 100px; height: 100px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 4px solid rgba(255,255,255,0.3);
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+}
+.tb-profile-avatar-img {
+    width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+}
+.tb-profile-avatar-initials {
+    color: #fff; font-size: 32px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; height: 100%;
+}
+.tb-profile-edit-btn {
+    position: absolute; bottom: 0; right: 0;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--tb-accent);
+    color: var(--tb-primary); font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; border: 2px solid #fff;
+    transition: transform 0.15s;
+}
+.tb-profile-edit-btn:hover { transform: scale(1.1); }
+
+/* Profile info */
+.tb-profile-info { flex: 1; min-width: 200px; padding-top: 8px; }
+.tb-profile-name {
+    color: #fff; font-size: 26px; font-weight: 800;
+    margin: 0 0 6px; letter-spacing: -0.4px;
+}
+.tb-profile-dept { color: rgba(255,255,255,0.65); font-size: 14px; margin-bottom: 4px; font-weight: 500; }
+.tb-profile-inst { color: rgba(255,255,255,0.55); font-size: 13px; margin-bottom: 10px; }
+.tb-profile-meta {
+    display: flex; flex-wrap: wrap; gap: 14px;
+    font-size: 12.5px; color: rgba(255,255,255,0.5);
+}
+.tb-profile-meta span { display: flex; align-items: center; gap: 5px; }
+.tb-profile-meta i { font-size: 12px; }
+
+/* Profile stats */
+.tb-profile-stats {
+    display: flex; align-items: center; gap: 16px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--tb-radius-lg);
+    padding: 16px 24px;
+    flex-shrink: 0; align-self: center;
+}
+.tb-profile-stat { text-align: center; }
+.tb-profile-stat-val { color: #fff; font-size: 22px; font-weight: 800; line-height: 1; }
+.tb-profile-stat-lbl { color: rgba(255,255,255,0.5); font-size: 11px; font-weight: 500; margin-top: 4px; }
+.tb-profile-stat-div { width: 1px; height: 32px; background: rgba(255,255,255,0.15); }
+
+/* Profile nav tabs */
+.tb-profile-tabs {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-top: 24px;
+}
+.tb-profile-tabs-inner {
+    max-width: 1180px; margin: 0 auto;
+    padding: 0 28px; display: flex; gap: 0;
+    overflow-x: auto; scrollbar-width: none;
+}
+.tb-profile-tabs-inner::-webkit-scrollbar { display: none; }
+.tb-profile-tab {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 12px 18px;
+    font-size: 13.5px; font-weight: 600;
+    color: rgba(255,255,255,0.55); text-decoration: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px; transition: color 0.15s;
+    white-space: nowrap;
+}
+.tb-profile-tab:hover { color: rgba(255,255,255,0.85); text-decoration: none; }
+.tb-profile-tab.active {
+    color: #fff;
+    border-bottom-color: var(--tb-accent);
+    font-weight: 700;
+}
+.tb-profile-tab i { font-size: 13px; }
+
+/* Profile page content */
+.tb-profile-wrap { margin-top: 28px; }
+.tb-profile-wrap .tb-content-area .userprofile {
+    background: var(--tb-surface) !important;
+    border-radius: var(--tb-radius-lg) !important;
+    border: 1px solid var(--tb-border) !important;
+    box-shadow: var(--tb-shadow-sm) !important;
+    padding: 20px !important;
+}
+.tb-profile-wrap .tb-content-area .userprofile .categorylist .category {
+    border-bottom: 1px solid var(--tb-border) !important;
+    padding: 14px 0 !important;
+}
+.tb-profile-wrap .tb-content-area .userprofile .categorylist .category:last-child { border-bottom: none !important; }
+.tb-profile-wrap .tb-content-area h3 {
+    font-size: 15px !important; font-weight: 800 !important;
+    color: var(--tb-text) !important;
+    padding-bottom: 10px !important;
+    border-bottom: 2px solid var(--tb-indigo-lt) !important;
+    margin-bottom: 14px !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+    .tb-course-banner-inner { flex-direction: column; }
+    .tb-course-banner-left { gap: 14px; }
+    .tb-course-banner-emoji { font-size: 40px; }
+    .tb-course-banner-title { font-size: 20px; }
+    .tb-profile-banner-inner { flex-direction: column; align-items: center; text-align: center; }
+    .tb-profile-meta { justify-content: center; }
+    .tb-profile-stats { width: 100%; justify-content: center; }
+}
